@@ -13,10 +13,10 @@ This is a Python Selenium BDD framework using `behave`, which is Python's common
 |-- features/
 |   |-- login.feature        # BDD scenario for login
 |   |-- cart.feature         # BDD scenario for add to cart
-|   |-- environment.py       # setup, teardown, screenshots on failure
+|   |-- environment.py       # thin Behave hook adapter; Behave auto-loads this file
 |   `-- steps/               # step definitions mapped to feature files
 |-- src/
-|   |-- core/                # config, driver factory, locators, test data
+|   |-- core/                # config, driver factory, hooks, locators, test data
 |   |-- pages/               # page objects and Selenium interactions
 |   `-- utils/               # screenshots, report generation, email utility
 |-- scripts/
