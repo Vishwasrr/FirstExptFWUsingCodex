@@ -1,0 +1,31 @@
+stages:
+  - test
+
+variables:
+  APP_ENV: "qa"
+  BROWSER: "chrome"
+  HEADLESS: "true"
+  DEFAULT_TIMEOUT: "10"
+
+ui_bdd_tests:
+  stage: test
+  image: python:3.12
+  before_script:
+    - apt-get update
+    - apt-get install -y wget gnupg
+    - wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /usr/share/keyrings/google-linux-keyring.gpg
+    - echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-linux-keyring.gpg] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list
+    - apt-get update
+    - apt-get install -y google-chrome-stable
+    - python -m pip install --upgrade pip
+    - pip install -r requirements.txt
+  script:
+    - behave --tags=@ui
+    - python -m src.utils.report_generator
+  artifacts:
+    when: always
+    expire_in: 14 days
+    paths:
+      - reports/
+    reports:
+      junit: reports/junit/*.xml

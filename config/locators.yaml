@@ -1,0 +1,27 @@
+login_page:
+  username_input: "xpath=//input[@id='user-name']"
+  password_input: "xpath=//input[@id='password']"
+  login_button: "xpath=//input[@id='login-button']"
+  error_message: "xpath=//h3[@data-test='error']"
+
+inventory_page:
+  title: "xpath=//span[@data-test='title' and normalize-space()='Products']"
+  product_card_by_name: "xpath=//div[@data-test='inventory-item'][.//div[@data-test='inventory-item-name' and normalize-space()='{product_name}']]"
+  add_to_cart_by_name: "xpath=//div[@data-test='inventory-item'][.//div[@data-test='inventory-item-name' and normalize-space()='{product_name}']]//button[contains(@data-test,'add-to-cart')]"
+#  add_to_cart_by_name: "xpath=//div[@data-test='inventory-item'][.//div[@data-test='inventory-item-name' and normalize-space()='Sauce Labs Backpack']]//button[contains(@data-test,'add-to-cart')]"
+  add_to_cart_by_product_name: "xpath=//div[text()='{product_name}']/ancestor::div[@class='inventory_item_label']/following-sibling::div//button"
+#  parametrized_product_name: "xpath=//div[text()='Sauce Labs Backpack']/ancestor::div[@class='inventory_item_label']/following-sibling::div//button"
+  cart_link: "xpath=//a[@data-test='shopping-cart-link']"
+  cart_badge: "xpath=//span[@data-test='shopping-cart-badge']"
+
+cart_page:
+  title: "xpath=//span[@data-test='title' and normalize-space()='Your Cart']"
+  item_by_name: "xpath=//div[@data-test='inventory-item-name' and normalize-space()='{product_name}']"
+#  twitter_icon: "//a[text()='Twitter']"
+#  facebook_icon: "//a[text()='Facebook']"
+#  linkedin_icon: "//a[text()='LinkedIn']"
+  social_media_icon_by_name: "xpath=//a[text()='{social_media_name}']"  # this social_media_name has to be the parameter name in auto_page.py.
+#  Example:
+#    def is_social_icon_clickable(self, icon_name):
+#      return self.is_clickable("social_media_icon_by_name", social_media_name=icon_name)
+#   Note: It's social_media_name = icon_name, not icon_name = icon_name

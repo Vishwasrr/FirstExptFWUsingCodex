@@ -1,0 +1,23 @@
+users:
+  standard:
+    username: "standard_user"
+    password: "secret_sauce"
+  locked:
+    username: "locked_out_user"
+    password: "secret_sauce"
+
+products:
+  backpack:
+    name: "Sauce Labs Backpack"
+  bike_light:
+    name: "Sauce Labs Bike Light"
+  custom_product_name:
+    name: "Sauce Labs Bolt T-Shirt"
+
+social_media_icon:
+  twitter_icon:
+    name: "Twitter"
+  facebook_icon:
+    name: "Facebook"
+  linkedin_icon:
+    name: "LinkedIn"

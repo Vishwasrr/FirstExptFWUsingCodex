@@ -1,0 +1,23 @@
+environments:
+  qa:
+    base_url: "https://www.saucedemo.com/"
+  stage:
+    base_url: "https://www.saucedemo.com/"
+
+browser:
+  name: "chrome"
+  headless: false
+  window_size: "1440,900"
+  implicit_wait: 0
+  page_load_timeout: 30
+  download_dir: "downloads"
+
+timeouts:
+  default: 10
+  short: 5
+  long: 30
+
+reports:
+  output_dir: "reports"
+  screenshots_dir: "reports/screenshots"
+  html_report: "reports/html/automation-report.html"
