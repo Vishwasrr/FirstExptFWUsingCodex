@@ -1,4 +1,4 @@
-@ui @cart
+@ui @cart @sanity
 Feature: Add to cart
   As a shopper
   I want to add products to my cart

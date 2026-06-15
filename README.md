@@ -103,6 +103,7 @@ Behave writes:
 - JUnit XML: `reports/junit/`
 - Screenshots on failures: `reports/screenshots/`
 - HTML summary: `reports/html/automation-report.html`
+- Execution logs: `reports/logs/automation.log`
 
 Generate the HTML report manually:
 
@@ -115,6 +116,31 @@ Email the report after SMTP values are set in `.env`:
 ```powershell
 python -m src.utils.email_report
 ```
+
+## Debugging Failures
+
+Start with the log file:
+
+```powershell
+Get-Content reports/logs/automation.log -Tail 80
+```
+
+The framework raises readable errors for the common failure points:
+
+- `TestDataError`: check `config/test_data.yaml`. The error shows the requested path, missing key, parent path, and available keys.
+- `LocatorError`: check `config/locators.yaml`. The error shows the page section, locator key, raw locator, missing placeholder, and provided parameters.
+- `PageActionError`: check the current page state and locator. The error shows the page object, locator key, resolved Selenium locator, parameters, and timeout.
+
+Example locator placeholder problem:
+
+```text
+Locator placeholder value was not provided.
+  Locator: cart_page.social_media_icon_by_name
+  Missing placeholder(s): social_media_name
+  Provided parameter(s): icon_name
+```
+
+That means the placeholder in `config/locators.yaml` and the keyword argument passed from the page object do not match.
 
 ## GitLab CI
 
