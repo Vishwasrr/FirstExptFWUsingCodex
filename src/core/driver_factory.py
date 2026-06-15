@@ -1,3 +1,4 @@
+import logging
 from pathlib import Path
 import tempfile
 
@@ -7,11 +8,15 @@ from selenium.webdriver.edge.options import Options as EdgeOptions
 from selenium.webdriver.firefox.options import Options as FirefoxOptions
 
 
+logger = logging.getLogger(__name__)
+
+
 class DriverFactory:
     @staticmethod
     def create(settings):
         browser_name = settings.browser_name.lower()
         Path(settings.download_dir).mkdir(parents=True, exist_ok=True)
+        logger.info("Creating browser driver: browser=%s headless=%s", browser_name, settings.headless)
 
         if browser_name == "chrome":
             options = DriverFactory._chrome_options(settings)
@@ -27,6 +32,7 @@ class DriverFactory:
         driver.implicitly_wait(settings.implicit_wait)
         driver.set_page_load_timeout(settings.page_load_timeout)
         DriverFactory._size_browser(driver, settings.window_size)
+        logger.info("Browser driver ready: browser=%s window_size=%s", browser_name, settings.window_size)
         return driver
 
     @staticmethod
@@ -41,6 +47,7 @@ class DriverFactory:
         profile_dir = tempfile.mkdtemp(prefix="chrome-", dir=browser_profile_root)
         options.add_argument(f"--user-data-dir={profile_dir}")
         options._automation_profile_dir = profile_dir
+        logger.info("Chrome profile directory: %s", profile_dir)
         options.add_experimental_option(
             "prefs",
             {
